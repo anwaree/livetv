@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بث القنوات المباشر</title>
+    <meta name="description" content="منصة بث القنوات التلفزيونية المباشرة">
+    <meta name="keywords" content="بث مباشر, قنوات تلفزيونية, IPTV">
+    <meta property="og:title" content="بث القنوات المباشر">
+    <meta property="og:description" content="منصة بث القنوات التلفزيونية المباشرة">
+    <meta name="twitter:title" content="بث القنوات المباشر">
+    <meta name="twitter:description" content="منصة بث القنوات التلفزيونية المباشرة">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #e11d48;
+            --secondary-color: #fce7f3;
+            --accent-color: #be123c;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-light: #f9fafb;
+            --border-color: #e5e7eb;
+        }
+    }
+
+    @layer base {
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply px-6 py-3 bg-[var(--primary-color)] text-white rounded-lg font-medium hover:bg-[var(--accent-color)] transition-colors;
+        }
+
+        .channel-card {
+            @apply p-4 bg-white rounded-lg border-2 border-[var(--border-color)] cursor-pointer hover:border-[var(--primary-color)] transition-all;
+        }
+
+        .channel-card-active {
+            @apply border-[var(--primary-color)] bg-[var(--secondary-color)];
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/ViewerHeader.js"></script>
+    <script type="text/babel" src="components/VideoPlayer.js"></script>
+    <script type="text/babel" src="components/ChannelGrid.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
